@@ -21,6 +21,7 @@
                 </LayoutTransformControl.LayoutTransform>
                 <ItemsControl VerticalAlignment="Center"
                               ClipToBounds="False"
+                              Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                               ItemsSource="{Binding Settings.UpChildren}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -46,6 +47,7 @@
                 </LayoutTransformControl.LayoutTransform>
                 <ItemsControl VerticalAlignment="Center"
                               ClipToBounds="False"
+                              Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                               ItemsSource="{Binding Settings.DownChildren}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
