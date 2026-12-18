@@ -139,7 +139,8 @@ public class Register : IHostedService {
                     it.AddLabel("数据")
                         .AddBlock<GetFlagBlock>()
                         .AddBlock<GetOnDutyBlock>()
-                        .AddBlock<GetRhesisBlock>();
+                        .AddBlock<GetRhesisBlock>()
+                        .AddBlock<GetTemperatureBlock>();
                 });
             };
         }
@@ -150,8 +151,11 @@ public class Register : IHostedService {
     /// </summary>
     /// <param name="rulesetService">规则集服务</param>
     public Register(IRulesetService rulesetService, IWeatherService weather, IServiceProvider services, ILogger<Register> logger) {
+        var readTemperature = Temperature.CreateReader(services, weather, logger);
+        GetTemperatureBlock.Reader = readTemperature;
+
         //规则
-        rulesetService.RegisterRuleHandler(Temperature.RuleId, Temperature.CreateHandler(services, weather, logger));
+        rulesetService.RegisterRuleHandler(Temperature.RuleId, Temperature.CreateHandler(readTemperature));
         rulesetService.RegisterRuleHandler("extraIsland.rule.todayIs",TodayIs.Rule);
         rulesetService.RegisterRuleHandler("extraIsland.rule.laterThan",LaterThan.Rule);
         rulesetService.RegisterRuleHandler("extraIsland.rule.flagIs",FlagIs.Rule);
