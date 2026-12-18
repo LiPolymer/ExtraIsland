@@ -39,6 +39,8 @@ public class Register : IHostedService {
         services.AddAction<DutyNotifyAction,DutyNotifySettingsControl>();
 
         // 规则
+        services.AddRule<TemperatureConfig,Temperature>
+            (Temperature.RuleId,"气温","\uF1B4");
         services.AddRule<TodayIsConfig,TodayIs>
             ("extraIsland.rule.todayIs","今天是","\uE304");
         services.AddRule<LaterThanConfig,LaterThan>
@@ -147,8 +149,9 @@ public class Register : IHostedService {
     /// 注册处理逻辑
     /// </summary>
     /// <param name="rulesetService">规则集服务</param>
-    public Register(IRulesetService rulesetService) {
+    public Register(IRulesetService rulesetService, IWeatherService weather, IServiceProvider services, ILogger<Register> logger) {
         //规则
+        rulesetService.RegisterRuleHandler(Temperature.RuleId, Temperature.CreateHandler(services, weather, logger));
         rulesetService.RegisterRuleHandler("extraIsland.rule.todayIs",TodayIs.Rule);
         rulesetService.RegisterRuleHandler("extraIsland.rule.laterThan",LaterThan.Rule);
         rulesetService.RegisterRuleHandler("extraIsland.rule.flagIs",FlagIs.Rule);
