@@ -15,6 +15,13 @@ ExtraIsland 为 ClassIsland 自动化引擎补充了触发器、规则与行动�
 
 ## 规则
 
+### 气温（`extraIsland.rule.temperature`）
+
+读取 ClassIsland 当前实况气温（摄氏度 `°C`），判断其是否落在设定的闭区间 `[下限, 上限]` 内。
+
+- **配置项**：**下限 (°C)**（`Minimum`）与 **上限 (°C)**（`Maximum`），均支持留空以构成单边范围（至少填写一个界限）；若下限高于上限则不会匹配。
+- **判断条件**：仅在 ClassIsland 天气已刷新（`IsWeatherRefreshed`）、能够读取到天气快照且单位为 `℃` / `°C` / `C` 并可解析为数值时生效，满足 `当前气温 >= 下限`（如已填）且 `当前气温 <= 上限`（如已填）返回 `true`。
+
 ### 今天是（`extraIsland.rule.todayIs`）
 
 判断当前星期属性：
@@ -104,6 +111,7 @@ ExtraIsland 为 ClassIsland 自动化引擎补充了触发器、规则与行动�
 | `extraIsland.data.getFlag` | **读标志** | `String` | 读取指定 `TargetFlag` 的内容（内存优先于持久化），未设置时返回 `[未设置值]` |
 | `extraIsland.data.getOnDuty` | **获取当前值日生** | `String` | 直接输出当前值日生文本 |
 | `extraIsland.data.getRhesis` | **获取名句** | `String` | 支持独立配置 `一言`（权重+查询参数）、`今日诗词`（权重）、`每日一句`（权重）、`诏预`（权重+接口路径）、字数限制与回车分隔的排除列表，抓取并过滤后返回名句正文 |
+| `extraIsland.data.getTemperature` | **获取当前气温** | `Number` | 读取 ClassIsland 当前实况气温（摄氏度 `°C`），天气未刷新或无有效读数时返回 `NaN` |
 
 ---
 
