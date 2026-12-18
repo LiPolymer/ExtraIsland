@@ -7,20 +7,20 @@
                             xmlns:controls="clr-namespace:ExtraIsland.Controls">
     <StackPanel Spacing="2"
                 DataContext="{Binding Settings, RelativeSource={RelativeSource FindAncestor, AncestorType=local:Temperature}}">
-        <Grid ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="6">
-            <Label Grid.Column="0" Target="{Binding #MinimumInput}" Content="下限 (°C)" Padding="0" />
-            <Label Grid.Column="1" Target="{Binding #MaximumInput}" Content="上限 (°C)" Padding="0" />
-            <NumericUpDown x:Name="MinimumInput" Grid.Row="1" Grid.Column="0" Width="86"
+        <StackPanel Orientation="Horizontal">
+            <NumericUpDown x:Name="MinimumInput" Width="86"
                            PlaceholderText="不限" ShowButtonSpinner="False"
                            AutomationProperties.Name="气温下限（摄氏度）"
                            Value="{Binding Minimum, Mode=TwoWay}" />
-            <NumericUpDown x:Name="MaximumInput" Grid.Row="1" Grid.Column="1" Width="86"
+            <Label VerticalAlignment="Center">~</Label>
+            <NumericUpDown x:Name="MaximumInput" Width="86"
                            PlaceholderText="不限" ShowButtonSpinner="False"
                            AutomationProperties.Name="气温上限（摄氏度）"
                            Value="{Binding Maximum, Mode=TwoWay}" />
-            <controls:FullLogoGrayScale Grid.Row="1" Grid.Column="2" VerticalAlignment="Center"
-                                        Height="20" Opacity="0.5" />
-        </Grid>
+            <controls:FullLogoGrayScale VerticalAlignment="Center"
+                                        Height="20" Opacity="0.5" 
+                                        Margin="4,0,0,0"/>
+        </StackPanel>
         <TextBlock Text="至少填写一个界限" IsVisible="{Binding IsEmpty}" Opacity="0.7" />
         <TextBlock Text="下限不能高于上限" IsVisible="{Binding IsReversed}" />
     </StackPanel>
